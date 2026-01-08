@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Relentless</title>
+
+  <!-- Gothic authority font -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <!-- Clean fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+    }
+
+    /* ===== Brand Title ===== */
+    .brand-header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'UnifrakturCook', cursive;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: #fff;
+      z-index: 1000;
+      pointer-events: none;
+      text-shadow: 0 0 6px rgba(192, 0, 0, 0.45);
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      letter-spacing: 5px;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      font-size: 1.3rem;
+      opacity: 0.95;
+      line-height: 1.8;
+    }
+
+    /* ===== Buttons ===== */
+    button {
+      margin-top: 35px;
+      padding: 14px 34px;
+      background: transparent;
+      border: 1px solid #c00000;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .btn {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 14px 34px;
+  background: transparent;
+  border: 1px solid #c00000;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #c00000;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(192, 0, 0, 0.4);
+}
+    /* Float effect + red hover for CTA buttons */
+    .cta-btn:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 18px 35px rgba(192,0,0,0.25);
+      background-color: #c00000;
+      color: #fff;
+    }
+
+    /* ===== Message ===== */
+    .message p {
+      font-size: 1.3rem;
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ===== Discover ===== */
+    .discover h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .discover p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    /* ===== Categories ===== */
+    .categories h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 3px;
+      margin-bottom: 40px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 columns */
+      grid-template-rows: repeat(2, auto);  /* 2 rows for 6 items */
+      gap: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .category {
+      border: 1px solid #222;
+      padding: 50px 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      background: #000;
+    }
+    .category {
+  user-select: none;
+}
+.category {
+  color: #fff;
+  text-decoration: none;
+}
+
+.category:visited {
+  color: #fff;
+}
+
+.category:hover {
+  color: #c00000;
+}
+
+
+.category:active {
+  transform: translateY(-6px) scale(0.97);
+  box-shadow: 0 10px 20px rgba(192, 0, 0, 0.2);
+}
+
+
+    .category:hover {
+      transform: translateY(-12px);
+      border-color: #c00000;
+      box-shadow: 0 18px 35px rgba(192, 0, 0, 0.25);
+    }
+    .category-link {
+  text-decoration: none;
+  color: inherit;
+    }
+
+    /* ===== Drop ===== */
+    .drop h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.7rem;
+      letter-spacing: 3px;
+    }
+
+    .drop .soon {
+      margin-top: 12px;
+      font-size: 1.3rem;
+    }
+
+    .drop span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
+
+    /* ===== CTA ===== */
+    .cta p {
+      font-size: 1.4rem;
+    }
+
+    footer {
+      padding: 40px 0;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+    
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Fixed Brand Title -->
+  <div class="brand-header">RELENTLESS</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>RELENTLESS</h1>
+    <p>
+      No Noise.<br>
+      Just Results. Own It.
+    </p>
+    <button class="cta-btn">ENTER</button>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="message">
+    <p>
+      Built for those who move in silence, who move in the shadows.<br>
+      Results speak loud enough.
+    </p>
+  </section>
+
+  <!-- DISCOVER -->
+  <section class="discover">
+    <h2>DISCOVER</h2>
+    <p>
+      Relentless is a mindset before it is clothing.<br>
+      Designed for those who don’t announce moves.<br>
+      No validation. No shortcuts. Make moves and live by it.
+    </p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <h2>CATEGORIES</h2>
+    <div class="category-grid">
+      <a href="shop.html" class="category">T-SHIRTS</a>
+      <a href="shop.html" class="category">HOODIE</a>
+      <a href="shop.html" class="category">OUTERWEAR</a>
+      <a href="shop.html" class="category">JOGGERS</a>
+      <a href="shop.html" class="category">STREETWEAR</a>
+      <a href="shop.html" class="category">TRACKSUITS</a>
+    </div>
+  </section>
+
+  <!-- DROP -->
+  <section class="drop">
+    <h2>FIRST DROP</h2>
+    <p class="soon">COMING SOON.</p>
+    <span>Limited. No restocks.</span>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <p>Stay ready.</p>
+    <a href="signup.html" class="btn">GET NOTIFIED</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © Relentless
+  </footer>
+
+</body>
+</html>
